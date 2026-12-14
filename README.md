@@ -1,58 +1,23 @@
-# Publish your Obsidian Notes
+# The-D
 
-MkDocs template [![Built with Material for MkDocs](https://img.shields.io/badge/Material_for_MkDocs-526CFE?style=for-the-badge&logo=MaterialForMkDocs&logoColor=white)](https://squidfunk.github.io/mkdocs-material/)
+[the-d.fun](https://the-d.fun/) 使用 [Fuwari](https://github.com/saicaca/fuwari/tree/6d39b0dec41282e7852e23e032998a5789abee28) 和 GitHub Pages。主题许可证见 LICENSE-FUWARI。
 
-Would you like to take _some_ of your notes in [Obsidian](https://obsidian.md/) and make it public?
+## 发布
 
-This template gives you an easy (and automated) way to publish your Obsidian notes (or blog!) on your Github pages.
+Enveloppe 以 Fixed 模式将公开笔记推到 main 的 content/posts，附件放入 content/assets。文件名使用 file_name，格式为 YYYY-MM-DD-标题。仅发布 share 为 true 且 draft 不为 true 的文章。仓库中的源文件本身公开可见，请勿上传私密内容。
 
-With this template, you get these **out-of-the-box**:
+构建时 scripts/convert.py 在 src/content/posts 生成文章，在 public/media 放置文章引用的附件。正文、属性和本地笔记不会被回写。分类列表的首个非空项作为主分类，其余按顺序追加到 tags 并去重。标题优先使用 title，缺省时移除文件名日期前缀。发布日期依次读取 published、文件名日期、created。缺少有效日期或引用缺失的图片会中止构建。
 
-- an awesome website based on Material theme, complete with a search bar (Checkout this template repo published [here](https://jobindjohn.github.io/obsidian-publish-mkdocs/))
-![](2021-11-22-22-49-26.png)
-- get the Obsidian/Roam style `[[wikilinks]]` from your vault in your published notes
-- Toggle between light and dark mode
-- Blog folder
+同名笔记更新时保持 file_name 不变。自动清理已关闭，取消发布时请从仓库移除相应源文件和不再使用的附件。scripts/legacy.json 保存旧站的地址映射。PR 只构建，main 构建成功后发布。
 
-## Quick start
+## 本地构建
 
-1. Create a **new github repository using this template**. Click the green button at the top or use [this link](https://github.com/jobindjohn/obsidian-publish-mkdocs/generate). 
+使用 Node.js 22、pnpm 9.14.4 和 Python 3.13。在已激活的虚拟环境内执行以下命令。
 
-![](2021-11-22-22-54-02.png)
-
-2.  **Give a name** to your repository. By default your notes will be published at `<https://username.github.io/repo-name/>`
-     - Copy only the `main` branch while creating the repo from the template
-3. **Clone** the repository you generated **into your Obsidian folder/vault.**
-4. **Move your notes** that you would like to make public to the `repo-name/docs` folder.
-    - Easiest way to do this would be using drag and drop within Obsidian
-5. Commit and **push** the changes. Github actions will take care of the rest, publishing your notes using [MkDocs](https://www.mkdocs.org/), with the [Material theme](https://squidfunk.github.io/mkdocs-material/). 
-6. Go to `Settings > Pages` and select the select the **Source** as your `gh-pages` branch.
-
-![](2021-11-22-22-52-49.png)
-
-**Not working for you?** Open an [issue](https://github.com/jobindjohn/obsidian-publish-mkdocs/issues/new/choose) and let me know what went wrong.
-
-## Configuring your website
-
-### How do I arrange notes as sections and pages?
-
-By default, the sections and pages will follow the folder structure within `/docs`. The folders and sub-folders will show up as sections. Try not to have white spaces in your folder and file names, as these will be converted to HTML links. The webpage heading will be the same as the first-level heading in the markdown note.
-
-- If you would like to arrange the pages manually, then use the `nav` option in the `mkdocs.yml` [configuration file](https://www.mkdocs.org/#adding-pages) at the root of this repo  to set custom page navigation.
-    - For example, see the setup for [the Blue Book](https://lyz-code.github.io/blue-book/) at [github](https://github.com/lyz-code/blue-book/blob/master/mkdocs.yml). Managing each page using `nav` can become cumbersome as the number of notes increase though!
-- The Materials theme provides multiple options to arrange [sections](https://squidfunk.github.io/mkdocs-material/setup/setting-up-navigation/#navigation-sections), use [navigation tabs](https://squidfunk.github.io/mkdocs-material/setup/setting-up-navigation/#navigation-tabs), and many other helpful [navigation setups](https://squidfunk.github.io/mkdocs-material/setup/setting-up-navigation/)
-
-## Alternatives
-
-- [datopian/obsidian-flowershow](https://github.com/datopian/obsidian-flowershow): plugin for publishing with flowershow direct from your obsidian vault.
-- [kmaasrud/oboe](https://github.com/kmaasrud/oboe): tool to convert an Obsidian vault into a static directory of HTML files.
-- [Jackiexiao/foam-mkdocs-template](https://github.com/Jackiexiao/foam-mkdocs-template): template for Obsidian/Foam using mkdocs/mkdocs-material/mkdocs-roamlinks-plugin
-- [foambubble/foam-template](https://github.com/foambubble/foam-template): Foam workpace template
-- [ObsidianPublisher/obsidian-mkdocs-publisher-template](https://github.com/ObsidianPublisher/obsidian-mkdocs-publisher-template): Obsidian Mkdocs Publisher, a free obsidian publish alternative throught Mkdocs
-- [KosmosisDire/obsidian-webpage-export](https://github.com/KosmosisDire/obsidian-webpage-export): Webpage HTML Export lets you export single files or whole vaults as HTML websites or documents. It is similar to publish, but you get direct access to the exported HTML.
-
-## Other interesting projects
-
-- [mathieudutour/gatsby-digital-garden: digital garden with Gatsby](https://github.com/mathieudutour/gatsby-digital-garden)
-- [TuanManhCao/digital-garden: Free Obisidian Publish alternative](https://github.com/TuanManhCao/digital-garden)
-
+```sh
+python3 -m pip install PyYAML==6.0.3
+pnpm install --frozen-lockfile
+python3 -m unittest discover -s scripts
+pnpm build
+pnpm preview
+```
