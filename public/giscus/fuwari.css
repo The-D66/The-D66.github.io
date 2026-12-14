@@ -1,0 +1,16 @@
+main {
+  --color-btn-primary-bg: #206bc1;
+  --color-btn-primary-hover-bg: #1559a6;
+  --color-btn-primary-selected-bg: #114b90;
+  --color-btn-primary-disabled-bg: #749bc6;
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+}
+main .gsc-comment-box, main .gsc-comment, main .gsc-reply-box {
+  border-radius: 0.875rem;
+}
+main textarea, main .btn, main .btn-primary, main .gsc-comment-box-textarea {
+  border-radius: 0.625rem;
+}

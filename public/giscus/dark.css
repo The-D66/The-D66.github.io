@@ -1,0 +1,8 @@
+@import url("https://giscus.app/themes/transparent_dark.css");
+@import url("./fuwari.css");
+main {
+  --color-canvas-inset: #131c26;
+  --color-canvas-subtle: #1c2734;
+  --color-border-default: #344253;
+  --color-btn-primary-bg: #3474bb;
+}

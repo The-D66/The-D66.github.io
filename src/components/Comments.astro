@@ -1,0 +1,25 @@
+---
+import { Icon } from "astro-icon/components";
+
+const { slug } = Astro.props;
+---
+<section id="comments" aria-labelledby="comment-title" class="card-base px-6 md:px-9 py-6 mb-4">
+    <div class="flex items-center justify-between gap-4 mb-5">
+        <h2 id="comment-title" class="flex items-center gap-2 text-xl font-bold text-black/85 dark:text-white/90">
+            <Icon name="material-symbols:forum-outline-rounded" class="text-[var(--primary)] text-2xl" />
+            评论
+        </h2>
+        <a href="https://github.com/The-D66/The-D66.github.io/discussions"
+            class="flex items-center gap-1.5 text-sm text-[var(--btn-content)] hover:underline"
+            target="_blank" rel="noopener noreferrer">
+            <Icon name="fa6-brands:github" /> GitHub Discussions
+        </a>
+    </div>
+    <blog-comments class="block">
+        <giscus-widget class="block" repo="The-D66/The-D66.github.io" repoid="R_kgDOMEKnOQ"
+            category="Announcements" categoryid="DIC_kwDOMEKnOc4DNaWn"
+            mapping="specific" term={`posts/${slug}`} strict="1"
+            reactionsenabled="1" emitmetadata="0" inputposition="top"
+            lang="zh-CN" loading="lazy"></giscus-widget>
+    </blog-comments>
+</section>

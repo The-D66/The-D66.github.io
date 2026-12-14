@@ -1,0 +1,7 @@
+@import url("https://giscus.app/themes/light.css");
+@import url("./fuwari.css");
+main {
+  --color-canvas-inset: #f4f8fe;
+  --color-canvas-subtle: #f4f8fe;
+  --color-border-default: #dbe6f3;
+}

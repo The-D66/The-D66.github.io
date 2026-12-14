@@ -565,3 +565,29 @@ if (window.swup) {
 	document.addEventListener("swup:enable", setup)
 }
 </script>
+
+<script>
+    // Swup can insert posts after the initial page load, including from cache.
+    class BlogComments extends HTMLElement {
+        private observer = new MutationObserver(() => this.theme());
+
+        private theme() {
+            const dark = document.documentElement.classList.contains("dark");
+            const theme = location.origin === "https://the-d.fun"
+                ? new URL(dark ? "/giscus/dark.css" : "/giscus/light.css", location.origin).href
+                : dark ? "transparent_dark" : "light";
+            this.querySelector("giscus-widget")?.setAttribute("theme", theme);
+        }
+
+        connectedCallback() {
+            this.theme();
+            this.observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+            import("giscus");
+        }
+
+        disconnectedCallback() {
+            this.observer.disconnect();
+        }
+    }
+    customElements.define("blog-comments", BlogComments);
+</script>

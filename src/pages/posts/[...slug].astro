@@ -1,4 +1,5 @@
 ---
+import Comments from "@components/Comments.astro";
 import path from "node:path";
 import License from "@components/misc/License.astro";
 import Markdown from "@components/misc/Markdown.astro";
@@ -133,4 +134,5 @@ const jsonLd = {
         </a>
     </div>
 
+    <Comments slug={entry.slug} />
 </MainGridLayout>
