@@ -18,7 +18,7 @@ const { slug } = Astro.props;
     <blog-comments class="block">
         <giscus-widget class="block" repo="The-D66/The-D66.github.io" repoid="R_kgDOMEKnOQ"
             category="Announcements" categoryid="DIC_kwDOMEKnOc4DNaWn"
-            mapping="specific" term={`posts/${slug}`} strict="1"
+            mapping="specific" term={slug ? `posts/${slug}` : "about"} strict="1"
             reactionsenabled="1" emitmetadata="0" inputposition="top"
             lang="zh-CN" loading="lazy"></giscus-widget>
     </blog-comments>

@@ -14,3 +14,13 @@ for old, name in LEGACY.items():
         f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={url}">'
         f'<link rel="canonical" href="{url}"><a href="{url}">查看文章</a>'
     )
+
+# Preserve the Jekyll feed URL for existing subscribers and old page bookmarks.
+Path("dist/feed.xml").write_bytes(Path("dist/rss.xml").read_bytes())
+for old, new in (("about.html", "/about/"), ("tags.html", "/archive/"), ("tags/index.html", "/archive/")):
+    dest = Path("dist") / old
+    dest.parent.mkdir(exist_ok=True, parents=True)
+    dest.write_text(
+        f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={new}">'
+        f'<link rel="canonical" href="{new}"><a href="{new}">继续访问</a>'
+    )

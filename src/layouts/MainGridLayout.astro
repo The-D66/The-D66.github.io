@@ -57,6 +57,10 @@ const mainPanelTop = siteConfig.banner.enable
                   src={siteConfig.banner.src} position={siteConfig.banner.position}
     >
     </ImageWrapper>
+    <div class="home-masthead">
+        <h1>{siteConfig.title}</h1>
+        <p lang="en">{siteConfig.motto}</p>
+    </div>
 </div>}
 
 <!-- Main content -->
@@ -123,3 +127,33 @@ const mainPanelTop = siteConfig.banner.enable
     </div>
 </div>
 </Layout>
+
+<style>
+    .home-masthead {
+        display: none;
+        position: absolute;
+        inset: 0;
+        color: white;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: linear-gradient(90deg, transparent 30%, rgb(12 24 39 / 44%) 73%, rgb(12 24 39 / 18%));
+        padding: 0 6% 0 51%;
+        text-align: center;
+        text-shadow: 0 2px 12px rgb(0 0 0 / 55%);
+    }
+    :global(body:has(#blog-home)) .home-masthead { display: flex; }
+    .home-masthead h1 { font-size: clamp(2.5rem, 4.4vw, 4.75rem); font-weight: 700; line-height: 1.15; }
+    .home-masthead p { margin-top: .65rem; font-size: clamp(1rem, 1.4vw, 1.4rem); text-wrap: balance; }
+    @media (max-width: 1023px) {
+        .home-masthead {
+            padding: 30vh 1rem 0;
+            background: linear-gradient(transparent 40%, rgb(12 24 39 / 54%));
+        }
+        .home-masthead h1 { font-size: clamp(1.5rem, 4vh, 2.5rem); }
+        .home-masthead p { margin-top: .25rem; font-size: 1rem; }
+    }
+    @media (max-height: 580px) {
+        :global(body:has(#blog-home)) .home-masthead { display: none; }
+    }
+</style>
