@@ -12,7 +12,7 @@ Enveloppe 以 Fixed 模式将公开笔记推到 main 的 content/posts，附件�
 
 ## 本地构建
 
-使用 Node.js 22、pnpm 9.14.4 和 Python 3.13。在已激活的虚拟环境内执行以下命令。
+使用 Node.js 22.23.4 或更高版本的 22.x、pnpm 9.14.4 和 Python 3.13。在已激活的虚拟环境内执行以下命令。
 
 ```sh
 python3 -m pip install PyYAML==6.0.3
